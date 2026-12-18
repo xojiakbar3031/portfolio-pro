@@ -2,61 +2,40 @@
 
 **Live → https://xojiakbar3031.github.io/portfolio-pro/**
 
-Personal site of an **AI engineer & frontend developer**. The whole page is one 3D
-world, and scrolling flies a camera through it like a motion piece. Three languages
-(UZ / RU / EN), no build step: plain HTML, CSS and vanilla JavaScript with Three.js.
+Personal site of an **AI engineer & frontend developer**. Three languages (UZ / RU / EN),
+no build step: plain HTML, CSS and vanilla JavaScript.
 
-## The 3D journey ([`bg3d.js`](bg3d.js))
+## Look
 
-Scroll position is mapped to a point on a camera spline that passes through five zones:
+- Light theme with iOS system blue and a soft, slowly drifting colour wallpaper (WebGL shader,
+  CSS fallback).
+- Liquid glass surfaces: clear glass with bright specular edges; small surfaces refract the
+  page behind them through an SVG displacement filter (Chrome / Edge).
 
-| Section | Scene |
+## Scroll scenes
+
+| Section | What happens |
 |---|---|
-| Hero | gyroscope rings orbiting the portrait |
-| About | a dive through a twisting tunnel |
-| Work | floating glass panels |
-| Process | a low flight over a wireframe terrain towards four light pillars |
-| Contact | a rise and orbit around a ringed globe |
+| Agent | the agent window zooms in, then a 4-step story types into the terminal as you scroll |
+| Work | pinned horizontal gallery with a project index and a progress bar |
+| About | portrait zooms from a card to full screen; the bio lights up word by word |
+| Services | cards stack on top of each other |
+| Process | a path draws itself through the four steps |
 
-- The camera never rests: idle sway, roll, mouse parallax, and a wider field of view
-  with speed streaks when you scroll fast.
-- On load the camera flies in from a distance instead of showing a loading screen.
-- Each zone is drawn only while the camera is near it, and fog hides the rest.
-- The canvas sits between the portrait and the hero text, so the rings pass in front
-  of the photo but behind the copy.
-- The scene is skipped with `prefers-reduced-motion` or without WebGL, and it pauses
-  when the tab is hidden. Append `#p=2.3` to the URL to park the camera at a point on
-  the path (handy for debugging).
+Plus a preloader, split-letter hero title, magnetic buttons, a scroll-skewed marquee and a
+footer letter wave. Everything rests under `prefers-reduced-motion`.
 
-## Page
+## Files
 
-- Monochrome palette with blue and cyan accents, glass content panels, a vignette and
-  a chapter indicator that follows the scroll.
-- All copy lives in [`i18n.js`](i18n.js); projects are rendered from
-  [`projects.js`](projects.js) and open in a details modal.
-- Contact form (FormSubmit), CV download, live GitHub repo count.
+- `index.html`: markup and copy (Uzbek)
+- `i18n.js`: Russian and English strings
+- `main.js`: shader, scroll scenes, interactions, contact form (FormSubmit)
+- `style.css`: tokens, liquid glass, layout
+- `cv/`: CV sources (`build.py` renders the PDFs in `assets/`)
 
 ## Run locally
 
 ```bash
-npx serve .
-# or
-python -m http.server 8000
-```
-
-## Add a project
-
-Add an entry to `WORK_PROJECTS` in `projects.js` (`title`, `description` in uz/ru/en,
-`tags`, `image`, `code`, and optionally `demo`). Put a 1280×800 screenshot in `assets/`.
-
-## CV
-
-The CV PDFs in `assets/` are generated from [`cv/build.py`](cv/build.py) (one template,
-English and Uzbek):
-
-```bash
-python cv/build.py
-# then print each page to PDF with a Chromium-based browser, for example:
-msedge --headless --no-pdf-header-footer --print-to-pdf=assets/Xojiakbar-Saydullayev-CV.pdf cv/cv-en.html
-msedge --headless --no-pdf-header-footer --print-to-pdf=assets/Xojiakbar-Saydullayev-CV-UZ.pdf cv/cv-uz.html
+python -m http.server 8765
+# open http://127.0.0.1:8765/
 ```
